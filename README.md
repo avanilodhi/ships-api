@@ -27,24 +27,28 @@ Supports CRUD operations, input validation, and JWT authentication.
 
 1. **Clone the repo**
 ```bash
-git clone https://github.com/<your-username>/ship-api.git
-cd ship-api
-npm install
-npm start
+    git clone https://github.com/avanilodhi/ships-api.git
+
+    cd ship-api
+
+    npm install
+
+    npm start
 ```
 
 ## Authentication
 
 Use the login endpoint to get a token:
 
-```
 POST /auth/login
-{
-  "username": "admin",
-  "password": "password"
-}
 ```
-Use the returned token in your requests:
+    {
+    "username": "admin",
+    "password": "password"
+    }
+
+```
+Use the returned token in your requests:</br>
 Authorization: Bearer <token>
 
 
