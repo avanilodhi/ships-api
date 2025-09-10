@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Ship API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ships - Get All",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/ships"
+        }
+      }
+    },
+    {
+      "name": "Ships - Create (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Black Pearl\",\n  \"departureTime\": \"2025-09-10T12:00:00.000Z\",\n  \"captainEmail\": \"jack.sparrow@pirates.com\",\n  \"capacity\": 500\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/ships"
+        }
+      }
+    },
+    {
+      "name": "Ships - Create (Missing Field)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"pink magic\",\n  \"departureTime\": \"2025-09-10T12:00:00.000Z\",\n  \"capacity\": 700\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/ships"
+        }
+      }
+    },
+    {
+      "name": "Ships - Create (Invalid Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer invalid.token.here"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"pink magic\",\n  \"departureTime\": \"2025-09-10T12:00:00.000Z\",\n  \"captainEmail\": \"jack.sparrow@pirates.com\",\n  \"capacity\": 700\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/ships"
+        }
+      }
+    },
+    {
+      "name": "Ships - Create (Missing Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"pink magic\",\n  \"departureTime\": \"2025-09-10T12:00:00.000Z\",\n  \"captainEmail\": \"jack.sparrow@pirates.com\",\n  \"capacity\": 700\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/ships"
+        }
+      }
+    },
+    {
+      "name": "Ships - Update by ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Black Pearl Updated\",\n  \"departureTime\": \"2025-09-10T15:00:00.000Z\",\n  \"captainEmail\": \"jack.sparrow@pirates.com\",\n  \"capacity\": 600\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/ships/:id"
+        }
+      }
+    },
+    {
+      "name": "Ships - Delete by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/ships/:id"
+        }
+      }
+    }
+  ]
+}
